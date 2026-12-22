@@ -38,16 +38,16 @@
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>io.quarkus</groupId>
             <artifactId>quarkus-rest</artifactId>
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-smallrye-health</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-junit</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
@@ -91,8 +91,7 @@
                 <configuration>
                     <argLine>@{argLine}</argLine>
                     <systemPropertyVariables>
-                        <native.image.path>${project.build.directory}/${project.build.finalName}-runner
-                        </native.image.path>
+                        <native.image.path>${project.build.directory}/${project.build.finalName}-runner</native.image.path>
                         <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
                         <maven.home>${maven.home}</maven.home>
                     </systemPropertyVariables>
@@ -102,7 +101,6 @@
     </build>
 
     <profiles>
-        <!-- Default profile: Builds target/quarkus-app/ for ECS Fargate / Docker -->
         <profile>
             <id>container</id>
             <activation>
@@ -111,17 +109,6 @@
             <properties>
                 <quarkus.package.output-directory>quarkus-app</quarkus.package.output-directory>
             </properties>
-        </profile>
-
-        <!-- Lambda profile: Adds quarkus-amazon-lambda-http and builds target/function.zip -->
-        <profile>
-            <id>lambda</id>
-            <dependencies>
-                <dependency>
-                    <groupId>io.quarkus</groupId>
-                    <artifactId>quarkus-amazon-lambda-http</artifactId>
-                </dependency>
-            </dependencies>
         </profile>
 
         <profile>
